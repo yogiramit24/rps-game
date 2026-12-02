@@ -2,15 +2,82 @@
 <html>
     <head>
         <title>sample</title>
-        <body>
+        </head>
+         <body>
+        
+        
+       
+           <h1 id="hello">hello world</h1>
+
+           <label>username:</label>
+           <input id="input">
+           <button id = "mybutton">Submit</button>
+           <button id = "record">Record</button>
+            <button id = "sample">sample</button>
+            <p id = "para"></p>
+            <ul id = "ul">
+                <li id = "home">home</li>
+                <li id = "dash">dashboard</li>
+                <li id = "menu">menu</li>
+            </ul>
+           <script>
+            let username;
            
-                <button onclick="alert(random(1,10))">Get random number</button>
-                 <script>
-                console.log("Hello world");
-                function random(min,max){
-                    return Math.floor(Math.random()*(max-min+1))+min;
+            document.getElementById("mybutton").onclick=function(){
+                username=document.getElementById("input").value;
+                document.getElementById("hello").textContent= `hello ${username}`;
+            }
+            const button = document.getElementById("mybutton");
+            button.addEventListener('click',function(){
+                document.getElementById("para").textContent=`${username} CLICKED THE BUTTON`;
+            })
+            let btn = document.querySelector("#mybutton");
+             let b = document.querySelector("#hello");
+             let r = document.querySelector("#record");
+             let sample = document.querySelector("#sample");
+            btn.addEventListener('click', ()=>{
+                alert("button clicked");
+                b.textContent = "user";
+            })
+           
+            r.addEventListener('mousedown',()=>{
+                record.textContent="Recording";
+            })
+           r.addEventListener('mouseup',()=>{
+                record.textContent="hold to record";
+            })
+            sample.addEventListener('click',()=>{
+                alert("sample clicked");
+            })
+            let click = new Event('click');
+            sample.dispatchEvent(click);
+
+            let input = document.querySelector("input");
+            input.addEventListener('keydown',(e)=>{
+                if(e.key=="Enter"){
+                    alert("key pressed");
                 }
-            </script>
+            })
+
+            let lis = document.querySelector("ul");
+            lis.addEventListener('click',(event)=>{
+                let target = event.target;
+                switch(target.id){
+                    case'home':
+                    alert("home page");
+                    break;
+                    case'dash':
+                    alert("home page");
+                    break;
+                    case'menu':
+                    alert("home page");
+                    break;
+                }
+            })
+
+        </script>
+
+
         </body>
-    </head>
+    
 </html>
